@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixMate — Verified home pros, on demand</title>
+<meta name="description" content="Book verified electricians, fan repair, plumbing and AC service in minutes. Fixed prices, 30-day warranty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">⚡</span>
+      <span>Fix<span class="logo-accent">Mate</span></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#book">Book now</a>
+      <a href="#providers">Become a pro</a>
+    </nav>
+
+    <a class="btn btn-primary header-cta" href="#book">Book a service</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="pill">⭐ 4.8 average &nbsp;•&nbsp; 12,000+ jobs completed</span>
+      <h1>Verified home pros,<br><span class="accent">at your door</span> in 60 minutes.</h1>
+      <p class="hero-sub">
+        Electricians, fan repair, plumbing, AC service and more. Upfront fixed pricing,
+        background-checked professionals, and a 30-day service warranty.
+      </p>
+
+      <form class="quick-book" id="quickBook" novalidate>
+        <select id="quickService" aria-label="Select a service" required>
+          <option value="">What do you need?</option>
+        </select>
+        <input id="quickPin" placeholder="PIN code" inputmode="numeric" maxlength="6" aria-label="PIN code" required>
+        <button class="btn btn-primary" type="submit">Find pros</button>
+      </form>
+
+      <div class="hero-stats">
+        <div><strong>60 min</strong><span>Avg. arrival</span></div>
+        <div><strong>4.8/5</strong><span>Customer rating</span></div>
+        <div><strong>30 days</strong><span>Service warranty</span></div>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-hidden="true">
+      <div class="hero-card-head">
+        <span class="dot-live"></span> Pros available near you
+      </div>
+      <div class="pro-row">
+        <div class="avatar">RK</div>
+        <div>
+          <strong>Rakesh K.</strong>
+          <span>Electrician • 6 yrs exp</span>
+        </div>
+        <span class="badge">⭐ 4.9</span>
+      </div>
+      <div class="pro-row">
+        <div class="avatar">SP</div>
+        <div>
+          <strong>Sunita P.</strong>
+          <span>Appliance repair • 4 yrs exp</span>
+        </div>
+        <span class="badge">⭐ 4.8</span>
+      </div>
+      <div class="hero-card-foot">
+        <span>Next slot</span>
+        <strong>Today, 4:30 PM</strong>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Our services</span>
+        <h2>Pick a service. We handle the rest.</h2>
+      </div>
+      <input class="search" id="serviceSearch" type="search" placeholder="Search services…" aria-label="Search services">
+    </div>
+
+    <div class="grid" id="serviceGrid"></div>
+    <p class="empty" id="serviceEmpty" hidden>No services match that search. Try “fan”, “AC” or “wiring”.</p>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section section-alt" id="how">
+  <div class="container">
+    <div class="section-head center">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>Booked in three taps</h2>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li class="reveal">
+        <span class="step-num">01</span>
+        <h3>Tell us the problem</h3>
+        <p>Choose a service, add your PIN code and describe the issue in a few words.</p>
+      </li>
+      <li class="reveal">
+        <span class="step-num">02</span>
+        <h3>Get a fixed price</h3>
+        <p>See the exact price before you confirm. No call-out surprises, no hidden charges.</p>
+      </li>
+      <li class="reveal">
+        <span class="step-num">03</span>
+        <h3>Track your pro</h3>
+        <p>A verified professional arrives at your slot. Pay after the job is done.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section class="section" id="book">
+  <div class="container book-wrap">
+    <div class="book-copy">
+      <span class="eyebrow">Book a service</span>
+      <h2>Schedule your visit</h2>
+      <p>Fill this in and we'll confirm on WhatsApp within 10 minutes. No prepayment needed.</p>
+      <ul class="ticks">
+        <li>Background-verified professionals</li>
+        <li>Fixed, upfront pricing</li>
+        <li>30-day workmanship warranty</li>
+        <li>Free cancellation up to 2 hours before</li>
+      </ul>
+    </div>
+
+    <form class="card form" id="bookingForm" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="service">Service</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="date">Preferred date</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="slot">Time slot</label>
+          <select id="slot" name="slot" required>
+            <option value="">Choose a slot</option>
+            <option>9:00 AM – 11:00 AM</option>
+            <option>11:00 AM – 1:00 PM</option>
+            <option>2:00 PM – 4:00 PM</option>
+            <option>4:00 PM – 6:00 PM</option>
+            <option>6:00 PM – 8:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3" placeholder="Flat / house no., street, area, city" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="notes">Describe the issue <span class="optional">(optional)</span></label>
+        <textarea id="notes" name="notes" rows="2" placeholder="e.g. ceiling fan makes a clicking noise at high speed"></textarea>
+      </div>
+
+      <!-- honeypot: hidden from humans, filled by bots -->
+      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Confirm booking</button>
+      <p class="form-note">By booking you agree to our terms of service.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= PROS CTA ================= -->
+<section class="cta-band" id="providers">
+  <div class="container cta-inner">
+    <div>
+      <h2>Are you a skilled professional?</h2>
+      <p>Join 800+ electricians, plumbers and technicians earning on FixMate.</p>
+    </div>
+    <a class="btn btn-light" href="#book">Apply to join</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark">⚡</span> Fix<span class="logo-accent">Mate</span></a>
+      <p class="footer-note">Home services, done right.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#book">Book</a>
+      <a href="#providers">Become a pro</a>
+    </nav>
+    <p class="copyright">© <span id="year"></span> FixMate. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
