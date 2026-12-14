@@ -8,7 +8,307 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+
+<style>
+/* ============================================================
+   FixMate — single-file build
+   ============================================================ */
+
+:root{
+  --ink:#0b1220;
+  --ink-2:#1b2436;
+  --muted:#5b6779;
+  --brand:#2563eb;
+  --brand-dark:#1d4ed8;
+  --brand-soft:#e8efff;
+  --accent:#f59e0b;
+  --bg:#f6f8fb;
+  --surface:#ffffff;
+  --border:#e4e8f0;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow-sm:0 1px 2px rgba(11,18,32,.06), 0 1px 3px rgba(11,18,32,.05);
+  --shadow-md:0 10px 30px -12px rgba(11,18,32,.25);
+  --shadow-lg:0 24px 60px -20px rgba(11,18,32,.35);
+  --max:1160px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800}
+h2{font-size:clamp(1.5rem,2.8vw,2.15rem);font-weight:700}
+h3{font-size:1.05rem;font-weight:650}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;border-radius:var(--radius-sm);
+  font:inherit;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px -6px rgba(37,99,235,.6)}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-primary:disabled{opacity:.65;cursor:not-allowed;box-shadow:none}
+.btn-light{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+.btn-light:hover{background:#f1f5ff}
+.btn-block{width:100%}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.logo-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),#4f8cff);color:#fff;font-size:.9rem}
+.logo-accent{color:var(--brand)}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:.94rem;font-weight:500;color:var(--muted)}
+.nav a{transition:color .15s}
+.nav a:hover{color:var(--ink)}
+.header-cta{padding:9px 16px;font-size:.9rem}
+.nav-toggle{
+  display:none;flex-direction:column;gap:4px;justify-content:center;
+  width:40px;height:40px;padding:0 9px;background:none;border:1px solid var(--border);
+  border-radius:9px;cursor:pointer;margin-left:auto;
+}
+.nav-toggle span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;padding:76px 0 92px;
+  background:
+    radial-gradient(900px 480px at 82% -12%, rgba(59,130,246,.55) 0%, transparent 62%),
+    linear-gradient(165deg,#0b1220 0%,#101a2e 55%,#0b1220 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 25%, transparent 72%);
+  mask-image:radial-gradient(circle at 50% 0%, #000 25%, transparent 72%);
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero-copy h1{margin:18px 0 16px}
+.accent{color:#7fb0ff}
+.hero-sub{color:#b9c4d6;font-size:1.05rem;max-width:52ch;margin-bottom:28px}
+
+.pill{
+  display:inline-block;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#dbe6f7;
+}
+
+.quick-book{
+  display:flex;gap:10px;padding:10px;border-radius:14px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  max-width:620px;flex-wrap:wrap;
+}
+.quick-book select,.quick-book input{
+  flex:1 1 150px;min-width:0;padding:12px 14px;border-radius:10px;border:1px solid transparent;
+  background:#fff;color:var(--ink);font:inherit;font-size:.94rem;outline:none;
+}
+.quick-book select:focus,.quick-book input:focus{box-shadow:0 0 0 3px rgba(127,176,255,.5)}
+.quick-book .btn{flex:0 0 auto}
+
+.hero-stats{display:flex;gap:38px;margin-top:34px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats strong{font-size:1.35rem;font-weight:700}
+.hero-stats span{font-size:.84rem;color:#93a2ba}
+
+.hero-card{
+  padding:22px;border-radius:20px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(14px);
+  box-shadow:var(--shadow-lg);
+}
+.hero-card-head{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#c6d3e8;margin-bottom:18px}
+.dot-live{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.pro-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+.pro-row div:nth-child(2){display:flex;flex-direction:column;line-height:1.35}
+.pro-row strong{font-size:.94rem}
+.pro-row span{font-size:.78rem;color:#93a2ba}
+.avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);font-size:.8rem;font-weight:700;flex:0 0 auto}
+.badge{margin-left:auto;font-size:.76rem;padding:3px 9px;border-radius:999px;
+  background:rgba(52,211,153,.16);color:#6ee7b7;white-space:nowrap}
+.hero-card-foot{display:flex;justify-content:space-between;align-items:center;
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:.86rem;color:#c6d3e8}
+
+/* ---------- Sections ---------- */
+.section{padding:78px 0}
+.section-alt{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.section-head.center{justify-content:center;text-align:center}
+.eyebrow{display:block;font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+
+.search{
+  padding:11px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background:#fff;font:inherit;font-size:.92rem;min-width:240px;outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.search:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+
+/* ---------- Service grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.service-card{
+  display:flex;flex-direction:column;gap:10px;padding:24px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);cursor:pointer;text-align:left;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  font:inherit;
+}
+.service-card:hover,.service-card:focus-visible{
+  transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#c3d3f2;outline:none;
+}
+.service-icon{
+  display:grid;place-items:center;width:46px;height:46px;border-radius:13px;
+  background:var(--brand-soft);font-size:1.35rem;margin-bottom:4px;
+}
+.service-card p{font-size:.9rem;color:var(--muted)}
+.service-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;padding-top:14px;border-top:1px dashed var(--border);font-size:.85rem;
+}
+.service-price{font-weight:700;color:var(--ink)}
+.service-eta{color:var(--muted);font-size:.8rem}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;counter-reset:step}
+.steps li{
+  padding:28px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);
+}
+.step-num{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;
+  color:var(--brand);background:var(--brand-soft);padding:4px 10px;border-radius:6px;margin-bottom:14px;
+}
+.steps p{color:var(--muted);font-size:.93rem;margin-top:8px}
+
+/* ---------- Booking ---------- */
+.book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.book-copy p{color:var(--muted);margin-top:14px}
+.ticks{margin-top:24px;display:grid;gap:12px}
+.ticks li{position:relative;padding-left:30px;font-size:.94rem;font-weight:500}
+.ticks li::before{
+  content:"✓";position:absolute;left:0;top:-1px;display:grid;place-items:center;
+  width:20px;height:20px;border-radius:50%;background:#dcfce7;color:#15803d;font-size:.72rem;font-weight:800;
+}
+
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--shadow-md);padding:30px;
+}
+.form{display:grid;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{font-size:.85rem;font-weight:600;color:var(--ink-2)}
+.optional{font-weight:400;color:var(--muted)}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:#fcfdff;font:inherit;font-size:.94rem;color:var(--ink);outline:none;resize:vertical;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.14);
+}
+.field input:invalid:not(:placeholder-shown){border-color:#fca5a5}
+.form-note{font-size:.79rem;color:var(--muted);text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* ---------- CTA band ---------- */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand));
+  color:#fff;padding:56px 0;
+}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta-inner p{color:#d6e3ff;margin-top:6px}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--ink);color:#9aa8bf;padding:48px 0 36px;font-size:.9rem}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.site-footer .logo{color:#fff}
+.footer-note{margin-top:8px;font-size:.85rem}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a:hover{color:#fff}
+.copyright{font-size:.82rem}
+
+/* ---------- Toast ---------- */
+.toast-stack{position:fixed;right:20px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:10px}
+.toast{
+  display:flex;align-items:flex-start;gap:10px;min-width:260px;max-width:340px;
+  padding:14px 16px;border-radius:12px;background:#fff;box-shadow:var(--shadow-lg);
+  border-left:4px solid var(--brand);font-size:.9rem;
+  animation:toast-in .28s ease both;
+}
+.toast.success{border-left-color:#10b981}
+.toast.error{border-left-color:#ef4444}
+.toast.leaving{animation:toast-out .22s ease forwards}
+@keyframes toast-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes toast-out{to{opacity:0;transform:translateY(8px) scale(.97)}}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s ease}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:44px}
+  .hero-card{max-width:440px}
+  .book-wrap{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .nav{
+    display:none;position:absolute;top:68px;left:0;right:0;
+    flex-direction:column;gap:0;padding:10px 20px 18px;
+    background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow-md);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:12px 0;border-bottom:1px solid var(--border)}
+  .nav a:last-child{border-bottom:none}
+  .nav-toggle{display:flex}
+  .header-cta{display:none}
+}
+@media (max-width:600px){
+  .section{padding:56px 0}
+  .hero{padding:56px 0 68px}
+  .field-row{grid-template-columns:1fr}
+  .card{padding:22px}
+  .hero-stats{gap:24px}
+  .quick-book .btn{flex:1 1 100%}
+  .search{width:100%;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .service-card,.btn{transition:none}
+  .toast{animation:none}
+}
+</style>
 </head>
 <body>
 
@@ -196,7 +496,7 @@
         <textarea id="notes" name="notes" rows="2" placeholder="e.g. ceiling fan makes a clicking noise at high speed"></textarea>
       </div>
 
-      <!-- honeypot: hidden from humans, filled by bots -->
+      <!-- honeypot -->
       <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Confirm booking</button>
@@ -235,7 +535,233 @@
 
 <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
 
-<script src="js/config.js"></script>
-<script src="js/app.js"></script>
+<script>
+/* ============================================================
+   FixMate — app logic
+   ============================================================ */
+
+/* ---------- ⚙️ CONFIG: edit this block to wire up Zoho ---------- */
+window.FIXMATE_CONFIG = {
+  // Paste your Zoho Catalyst API Gateway route here, e.g.
+  // https://fixmate-6001234567.development.catalystserverless.in/server/fixmate/bookings
+  API_URL: '',
+
+  // true  -> demo mode, nothing is saved (safe for GitHub Pages preview)
+  // false -> real POST to API_URL
+  USE_MOCK: true
+};
+/* -------------------------------------------------------------- */
+
+(() => {
+  'use strict';
+
+  const CFG = window.FIXMATE_CONFIG || { API_URL:'', USE_MOCK:true };
+
+  /* ---------- 1. Service catalogue ---------- */
+  const SERVICES = [
+    { id:'electrician', icon:'⚡', name:'Electrician',  desc:'Wiring, switches, MCB, fault finding and installations.', price:199, eta:'60 min' },
+    { id:'fan',         icon:'🌀', name:'Fan Repair',   desc:'Ceiling, table and exhaust fan repair, balancing and rewinding.', price:149, eta:'45 min' },
+    { id:'plumber',     icon:'🚿', name:'Plumbing',     desc:'Leaks, taps, blocked drains, tank and pipeline work.', price:179, eta:'60 min' },
+    { id:'ac',          icon:'❄️', name:'AC Service',   desc:'Deep cleaning, gas refill, installation and uninstallation.', price:499, eta:'90 min' },
+    { id:'appliance',   icon:'🔧', name:'Appliance Repair', desc:'Washing machine, fridge, microwave and mixer grinders.', price:249, eta:'90 min' },
+    { id:'carpenter',   icon:'🪚', name:'Carpenter',    desc:'Door repair, hinges, furniture assembly and fittings.', price:229, eta:'120 min' },
+    { id:'painting',    icon:'🎨', name:'Painting',     desc:'Touch-ups, single rooms to full-home repainting.', price:899, eta:'Next day' },
+    { id:'cleaning',    icon:'🧽', name:'Deep Cleaning',desc:'Kitchen, bathroom and full-home deep cleaning.', price:799, eta:'Next day' }
+  ];
+
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const inr = n => '₹' + n.toLocaleString('en-IN');
+
+  /* ---------- 2. Toast ---------- */
+  const toastStack = $('#toastStack');
+  function toast(message, type = 'info', ms = 4200) {
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = message;
+    toastStack.appendChild(el);
+    setTimeout(() => {
+      el.classList.add('leaving');
+      el.addEventListener('animationend', () => el.remove(), { once: true });
+    }, ms);
+  }
+
+  /* ---------- 3. Populate service selects ---------- */
+  function populateServiceSelects() {
+    const options = SERVICES.map(s =>
+      `<option value="${s.id}">${s.icon} ${s.name} — from ${inr(s.price)}</option>`
+    ).join('');
+    ['quickService', 'service'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.insertAdjacentHTML('beforeend', options);
+    });
+  }
+
+  /* ---------- 4. Render service cards ---------- */
+  const grid = $('#serviceGrid');
+  const emptyMsg = $('#serviceEmpty');
+
+  function renderServices(list) {
+    grid.innerHTML = list.map(s => `
+      <button class="service-card reveal" type="button" data-service="${s.id}">
+        <span class="service-icon" aria-hidden="true">${s.icon}</span>
+        <h3>${s.name}</h3>
+        <p>${s.desc}</p>
+        <span class="service-meta">
+          <span class="service-price">From ${inr(s.price)}</span>
+          <span class="service-eta">${s.eta}</span>
+        </span>
+      </button>
+    `).join('');
+    emptyMsg.hidden = list.length > 0;
+    observeReveals();
+  }
+
+  /* ---------- 5. Search filter ---------- */
+  const searchInput = $('#serviceSearch');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) return renderServices(SERVICES);
+    renderServices(SERVICES.filter(s =>
+      (s.name + ' ' + s.desc + ' ' + s.id).toLowerCase().includes(q)
+    ));
+  });
+
+  /* ---------- 6. Card click → prefill form ---------- */
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('[data-service]');
+    if (!card) return;
+    $('#service').value = card.dataset.service;
+    document.getElementById('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#name').focus({ preventScroll: true });
+  });
+
+  /* ---------- 7. Hero quick-book ---------- */
+  $('#quickBook').addEventListener('submit', e => {
+    e.preventDefault();
+    const svc = $('#quickService').value;
+    const pin = $('#quickPin').value.trim();
+    if (!svc) return toast('Choose the service you need.', 'error');
+    if (!/^\d{6}$/.test(pin)) return toast('Enter a valid 6-digit PIN code.', 'error');
+
+    $('#service').value = svc;
+    document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    toast(`Great — pros available in ${pin}. Pick a slot below.`, 'success');
+  });
+
+  /* ---------- 8. Booking form ---------- */
+  const form = $('#bookingForm');
+  const submitBtn = $('#submitBtn');
+  const dateInput = $('#date');
+
+  // earliest bookable date = today
+  const todayISO = new Date().toISOString().split('T')[0];
+  dateInput.min = todayISO;
+
+  function validate(data) {
+    if (!data.name || data.name.length < 2) return 'Please enter your full name.';
+    if (!/^[6-9]\d{9}$/.test(data.phone)) return 'Enter a valid 10-digit mobile number.';
+    if (!data.service) return 'Please select a service.';
+    if (!data.date) return 'Please choose a date.';
+    if (!data.slot) return 'Please choose a time slot.';
+    if (!data.address || data.address.length < 10) return 'Please enter a complete address.';
+    return null;
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const fd = new FormData(form);
+    const data = Object.fromEntries(fd.entries());
+
+    // honeypot — bots fill it, humans never see it
+    if (data.company) return;
+
+    const error = validate(data);
+    if (error) return toast(error, 'error');
+
+    delete data.company;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Booking…';
+
+    try {
+      const res = await submitBooking(data);
+      if (res.ok) {
+        toast(`Booking confirmed! We'll call you on ${data.phone} shortly.`, 'success', 6000);
+        form.reset();
+        dateInput.min = todayISO;
+      } else {
+        toast(res.error || 'Something went wrong. Please try again.', 'error');
+      }
+    } catch (err) {
+      console.error(err);
+      toast('Network error. Please try again.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Confirm booking';
+    }
+  });
+
+  /* ---------- 9. The single backend call ---------- */
+  async function submitBooking(payload) {
+    if (CFG.USE_MOCK || !CFG.API_URL) {
+      await new Promise(r => setTimeout(r, 800));   // fake latency
+      console.log('[MOCK] booking payload →', payload);
+      return { ok: true };
+    }
+
+    const res = await fetch(CFG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    let json = {};
+    try { json = await res.json(); } catch { /* non-JSON */ }
+
+    if (!res.ok) return { ok: false, error: json.error || `Server error (${res.status})` };
+    return { ok: true, id: json.id };
+  }
+
+  /* ---------- 10. Scroll reveal ---------- */
+  let observer;
+  function observeReveals() {
+    if (!('IntersectionObserver' in window)) {
+      $$('.reveal').forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    observer = observer || new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          observer.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    $$('.reveal:not(.is-visible)').forEach(el => observer.observe(el));
+  }
+
+  /* ---------- 11. Mobile nav ---------- */
+  const navToggle = $('#navToggle');
+  const nav = $('#nav');
+  navToggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', e => {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ---------- 12. Init ---------- */
+  populateServiceSelects();
+  renderServices(SERVICES);
+  $('#year').textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
